@@ -1,7 +1,7 @@
 import * as React from "react";
 import { GalleryVerticalEnd } from "lucide-react";
 
-import { NavMain } from "@/shared/ui/components/nav-main";
+import { Tree, type TreeViewElement } from "@/shared/ui/components/file-tree";
 import { SidebarOptInForm } from "@/shared/ui/components/sidebar-opt-in-form";
 import {
   Sidebar,
@@ -13,137 +13,61 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/shared/ui/components/sidebar";
+import { AnimatedThemeToggler } from "@/shared/ui/components/animated-theme-toggler";
 
-// This is sample data.
-const data = {
-  navMain: [
-    {
-      title: "Getting Started",
-      url: "#",
-      items: [
-        {
-          title: "Installation",
-          url: "#",
-        },
-        {
-          title: "Project Structure",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Build Your Application",
-      url: "#",
-      items: [
-        {
-          title: "Routing",
-          url: "#",
-        },
-        {
-          title: "Data Fetching",
-          url: "#",
-          isActive: true,
-        },
-        {
-          title: "Rendering",
-          url: "#",
-        },
-        {
-          title: "Caching",
-          url: "#",
-        },
-        {
-          title: "Styling",
-          url: "#",
-        },
-        {
-          title: "Optimizing",
-          url: "#",
-        },
-        {
-          title: "Configuring",
-          url: "#",
-        },
-        {
-          title: "Testing",
-          url: "#",
-        },
-        {
-          title: "Authentication",
-          url: "#",
-        },
-        {
-          title: "Deploying",
-          url: "#",
-        },
-        {
-          title: "Upgrading",
-          url: "#",
-        },
-        {
-          title: "Examples",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "API Reference",
-      url: "#",
-      items: [
-        {
-          title: "Components",
-          url: "#",
-        },
-        {
-          title: "File Conventions",
-          url: "#",
-        },
-        {
-          title: "Functions",
-          url: "#",
-        },
-        {
-          title: "next.config.js Options",
-          url: "#",
-        },
-        {
-          title: "CLI",
-          url: "#",
-        },
-        {
-          title: "Edge Runtime",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Architecture",
-      url: "#",
-      items: [
-        {
-          title: "Accessibility",
-          url: "#",
-        },
-        {
-          title: "Fast Refresh",
-          url: "#",
-        },
-        {
-          title: "Next.js Compiler",
-          url: "#",
-        },
-        {
-          title: "Supported Browsers",
-          url: "#",
-        },
-        {
-          title: "Turbopack",
-          url: "#",
-        },
-      ],
-    },
-  ],
-};
+const siteTree: TreeViewElement[] = [
+  {
+    id: ".agent",
+    name: ".agent",
+    type: "folder",
+    children: [
+      {
+        id: "agent",
+        name: "agent",
+        type: "folder",
+        children: [],
+      },
+    ],
+  },
+  {
+    id: "bin",
+    name: "bin",
+    type: "folder",
+    children: [
+      { id: "fetch-posts", name: "fetch-posts", type: "folder", children: [] },
+    ],
+  },
+  {
+    id: "src",
+    name: "src",
+    type: "folder",
+    children: [
+      {
+        id: "posts",
+        name: "posts",
+        type: "folder",
+        children: [
+          {
+            id: "posts-articles",
+            name: "articles",
+            type: "folder",
+            children: [],
+          },
+          { id: "posts-videos", name: "videos", type: "folder", children: [] },
+        ],
+      },
+      { id: "experience", name: "experience", type: "folder", children: [] },
+      { id: "tools", name: "tools", type: "folder", children: [] },
+    ],
+  },
+
+  {
+    id: "blog",
+    name: "README.md",
+    type: "file",
+    isSelectable: true,
+  },
+];
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
@@ -166,11 +90,20 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <Tree
+          className="h-full p-3 text-lg"
+          elements={siteTree}
+          initialExpandedItems={["posts"]}
+          sort="none"
+        />
       </SidebarContent>
       <SidebarFooter>
         <div className="p-1">
           <SidebarOptInForm />
+        </div>
+
+        <div className="flex items-center justify-center p-3">
+          <AnimatedThemeToggler />
         </div>
       </SidebarFooter>
       <SidebarRail />

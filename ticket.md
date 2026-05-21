@@ -1,34 +1,5 @@
-Setup tailwind and shadcn.
+Use a file tree to pattern for the side bar. (See attached file).
 
-Use the following component.json for shadcn:
+Use the `src/shared/ui/components/file-tree.tsx` component for the file tree.
 
-```
-{
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "radix-vega",
-  "rsc": false,
-  "tsx": true,
-  "tailwind": {
-    "config": "tailwind.config.ts",
-    "css": "src/index.css",
-    "baseColor": "zinc",
-    "cssVariables": true,
-    "prefix": ""
-  },
-  "iconLibrary": "lucide",
-  "rtl": false,
-  "menuColor": "default",
-  "menuAccent": "bold",
-  "aliases": {
-    "components": "@/shared/ui/components",
-    "utils": "@/shared/ui/components/utils",
-    "ui": "@/shared/ui/components",
-    "lib": "@/shared/ui/components",
-    "hooks": "@/shared/hooks"
-  },
-  "registries": {
-    "@magicui": "https://magicui.design/r/{name}"
-  }
-}
-
-```
+More documentation of the `src/shared/ui/components/file-tree.tsx` can be found here: https://magicui.design/docs/components/file-tree
