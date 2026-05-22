@@ -1,5 +1,4 @@
 import * as React from "react";
-import { GalleryVerticalEnd } from "lucide-react";
 
 import { Tree, type TreeViewElement } from "@/shared/ui/components/file-tree";
 import { SidebarOptInForm } from "@/shared/ui/components/sidebar-opt-in-form";
@@ -77,13 +76,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <a href="#">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <GalleryVerticalEnd className="size-4" />
-                </div>
-                <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-medium">Documentation</span>
-                  <span className="">v1.0.0</span>
-                </div>
+                <img src="/logo.svg" className="block dark:hidden size-8 object-contain" alt="Osahon Dev Logo" />
+                <img src="/logo-light.svg" className="hidden dark:block size-8 object-contain" alt="Osahon Dev Logo" />
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>

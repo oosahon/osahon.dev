@@ -1,5 +1,13 @@
-Use a file tree to pattern for the side bar. (See attached file).
+# Title
 
-Use the `src/shared/ui/components/file-tree.tsx` component for the file tree.
+Update theme
 
-More documentation of the `src/shared/ui/components/file-tree.tsx` can be found here: https://magicui.design/docs/components/file-tree
+## Description
+
+### Assets
+
+Use the newly added assets in `/public` to:
+- update the font
+- update the logo 
+- Create a new favicon.ico file
+- Remove the `Documentation` text from the header. We only need the logo there.
